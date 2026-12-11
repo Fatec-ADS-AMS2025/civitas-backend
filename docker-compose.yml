@@ -48,6 +48,8 @@ services:
       PasswordRecovery__TokenExpirationMinutes: ${PASSWORD_RECOVERY_TOKEN_EXPIRATION_MINUTES:-60}
     ports:
       - "${BACKEND_PORT:-8080}:8080"
+    volumes:
+      - civitas-documentos:/app/Documentos
     depends_on:
       db:
         condition: service_healthy
@@ -85,6 +87,7 @@ services:
 
 volumes:
   civitas-postgres-data:
+  civitas-documentos:
 
 networks:
   civitas-network:

@@ -30,6 +30,9 @@ ENV ASPNETCORE_HTTP_PORTS=8080 \
 
 COPY --from=publish /app/publish .
 
+# Pasta de upload dos documentos de despesa: o app roda sem root e precisa escrever nela.
+RUN mkdir -p /app/Documentos && chown $APP_UID:$APP_UID /app/Documentos
+
 EXPOSE 8080
 
 USER $APP_UID
